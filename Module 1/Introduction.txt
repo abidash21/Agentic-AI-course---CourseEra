@@ -1,0 +1,12 @@
+1. What is Agentic AI?
+ans:
+Agentic AI refers to AI systems that don’t just respond to prompts, but act as autonomous agents that can plan, decide, 
+take actions, and adapt to achieve goals—often across multiple steps and tools.
+
+2. What are the key characteristics?
+Goal-oriented → works toward a defined objective
+Planning & reasoning → breaks goals into steps
+Autonomy → acts without constant human input
+Tool use → calls APIs, runs code, searches the web
+Memory → remembers past actions and outcomes
+Feedback loop → observes results and adjusts behavior
