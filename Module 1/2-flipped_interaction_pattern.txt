@@ -1,0 +1,24 @@
+1. What is Flipped Interaction Pattern?
+ans:
+Flipped Interaction Pattern is an AI design approach where the system initiates actions, suggestions, or reasoning, 
+and the human supervises, corrects, or refines instead of giving detailed instructions first.
+
+*Traditional Pattern
+
+Human defines:
+-Task
+-Rules
+-Parameters
+-AI executes instructions
+-Human-driven control
+
+*Flipped Pattern:
+
+AI:
+-Observes context
+-Proposes actions or decisions
+-Asks for validation when needed
+
+Human:
+-Approves / corrects / guides
+-AI-driven initiative
