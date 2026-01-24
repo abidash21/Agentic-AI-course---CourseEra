@@ -1,0 +1,20 @@
+1. What is Agent Loop?
+ans:
+An agent loop is a cyclic process where an AI agent observes its environment, reasons about it, 
+takes actions, and uses feedback to iteratively move toward a goal.
+
+Feedback Loop:
+
+- Thought (Prompt and memory ingestion)
+- Action (Plan generation and note it)
+- Execution (I/O tool execution traces)
+- Reflection (Reflection logs - self critiques)
+- Controls (Guardrails and fallback)
+
+
+1. Constuct prompts
+2. Generate response
+3. Parse response
+4. Execute actions
+5. Convert result to string
+6. Continue loop
