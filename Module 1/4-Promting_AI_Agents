@@ -1,0 +1,44 @@
+Agents require two key capabilities:
+
+1.Programmatic prompting:
+Automating the prompt-response cycle that humans do manually in a conversation. This forms the foundation of the Agent Loop we’ll explore.
+
+2.Memory management:
+Controlling what information persists between iterations, like API calls and their results, to maintain context through the agent’s decision-making process.
+
+
+We will also need to understand how to manage what the LLM knows or remembers. This is important because we want to be able to control what information the LLM has in each iteration of the loop.
+
+
+
+```python
+import os
+from google.colab import userdata
+from litellm import completion
+from typing import List, Dict
+
+# 🔑 Load Gemini API key from Colab Secrets
+api_key = userdata.get("GEMINI_API_KEY")
+os.environ["GEMINI_API_KEY"] = api_key
+
+def generate_response(messages: List[Dict]) -> str:
+    """Call LLM to get response"""
+    response = completion(
+        model="gemini/gemini-2.5-flash",
+        messages=messages,
+        max_tokens=2048,
+        temperature=0.2
+    )
+    return response.choices[0].message.content
+
+
+messages = [
+   {"role": "system", "content": "Provide only the function definition. No examples, no demo code, no __main__ block."},
+    {"role": "user", "content": "Write a function to swap the keys and values in a dictionary."}
+]
+
+response = generate_response(messages)
+print(response)
+
+
+https://colab.research.google.com/drive/1lJ0Z6OWHLxAVsEjNmS9wZLR3IeBNfMXH
