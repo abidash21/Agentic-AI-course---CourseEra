@@ -1,0 +1,11 @@
+Giving agents memory:-
+1.No Inherent Memory: The LLM has no knowledge of past interactions unless explicitly provided 
+                      in the current prompt (via messages).
+2.Provide Full Context: To simulate continuity in a conversation, include all relevant messages 
+                        (both user and assistant responses) in the messages parameter.
+3.Role of Assistant Messages: Adding previous responses as assistant messages allows the model to 
+                              maintain a coherent conversation and build on earlier exchanges. For an agent, 
+                              this will allow it to remember what actions, such as API calls, it took in the past.
+4.Memory Management: We can control what the LLM remembers or does not remember by managing what messages go 
+                     into the conversation. Causing the LLM to forget things can be a powerful tool in some circumstances, 
+                     such as when we need to break a pattern of poor responses from an Agent.
