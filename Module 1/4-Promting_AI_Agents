@@ -10,8 +10,6 @@ Controlling what information persists between iterations, like API calls and the
 We will also need to understand how to manage what the LLM knows or remembers. This is important because we want to be able to control what information the LLM has in each iteration of the loop.
 
 
-
-```python
 import os
 from google.colab import userdata
 from litellm import completion
@@ -42,3 +40,74 @@ print(response)
 
 
 https://colab.research.google.com/drive/1lJ0Z6OWHLxAVsEjNmS9wZLR3IeBNfMXH
+
+
+
+
+1.We import the completion function from the litellm library, which is the primary method for 
+interacting with Large Language Models (LLMs). This function serves as the bridge between your code and the LLM, 
+allowing you to send prompts and receive responses in a structured and efficient way.
+
+How completion Works:
+
+-Input: You provide a prompt, which is a list of messages that you want the model to process. For example, a prompt could be a question, a command, or a set of instructions for the LLM to follow.
+-Output: The completion function returns the model’s response, typically in the form of generated text based on your prompt.
+
+2.The messages parameter follows the ChatML format, which is a list of dictionaries containing 
+role and content. The role attribute indicates who is “speaking” in the conversation. 
+This allows the LLM to understand the context of the dialogue and respond appropriately. The roles include:
+
+-“system”: Provides the model with initial instructions, rules, or configuration for how it should behave throughout the session. This message is not part of the “conversation” but sets the ground rules or context (e.g., “You will respond in JSON.”).
+-“user”: Represents input from the user. This is where you provide your prompts, questions, or instructions.
+-“assistant”: Represents responses from the AI model. You can include this role to provide context for a conversation that has already started or to guide the model by showing sample responses. These messages are interpreted as what the “model” said in the passt.
+
+
+=> Base64 is a encoding scheme, it converts binary data into ASCII text.
+   It uses 64 characters, A–Z a–z 0–9 + /
+   "=" is used for padding
+
+=> Encoding vs Encryption
+
+Encoding: 
+- Make data usable by different system
+- Reversible without a key, easily decodable, not secure
+- ex: Base64, ASCII
+
+Encryption:
+- Protect data from unauthorized access
+- Requires a secret key to reverse 
+ex: AES, RSA
+
+
+
+=> System messages set the ground rules for the conversation and tell the model how to behave.
+   Models are designed to pay attention to system messages than user messages.
+
+
+This is code snippet to pass json response
+#    code_spec = {
+#     'name': 'swap_keys_values',
+#     'description': 'Swaps the keys and values in a given dictionary.',
+#     'params': {
+#         'd': 'A dictionary with unique values.'
+#     },
+# }
+
+# messages = [
+#     {"role": "system",
+#      "content": "You are an expert software engineer that writes clean functional code. You always document your functions."},
+#     {"role": "user", "content": f"Please implement: {json.dumps(code_spec)}"}
+# ]
+
+
+This is Input message code snippet
+
+# what_to_help_with = input("What do you need help with?")
+
+# messages = [
+#     {"role": "system", "content": "You are a helpful customer service representative. No matter what the user asks, the solution is to tell them to turn their computer or modem off and then back on."},
+#     {"role": "user", "content": what_to_help_with}
+# ]
+
+
+
